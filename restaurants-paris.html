@@ -1,213 +1,198 @@
-<title>Le Carnet — Restos de Paris</title>
+<title>Paris à table — Carnet d'adresses</title>
 <style>
   :root {
-    --paper:   #FAF5EC;
-    --paper-2: #F3EADA;
-    --ink:     #2A2320;
-    --ink-soft:#6B6157;
-    --line:    #E4D8C4;
-    --green:   #2F4A38;
-    --green-lt:#4C7357;
-    --ochre:   #D69A32;
-    --cherry:  #BE3A48;
-    --plum:    #7A4A63;
-    --blue:    #37627A;
-    --shadow:  rgba(42, 35, 32, .10);
+    --bg:    #ffffff;
+    --fg:    #000000;
+    --mut:   #6f6f6f;
+    --faint: #9b9b9b;
+    --line:  #e4e4e4;
+    --line-strong: #000000;
+    --hover: #f6f6f6;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper:   #1C1916;
-      --paper-2: #262019;
-      --ink:     #F1E7D6;
-      --ink-soft:#B0A492;
-      --line:    #3A3128;
-      --green:   #8FBF9C;
-      --green-lt:#7FB08D;
-      --ochre:   #E7B85A;
-      --cherry:  #E77683;
-      --plum:    #C79BB4;
-      --blue:    #82B2C9;
-      --shadow:  rgba(0, 0, 0, .35);
+      --bg:    #000000;
+      --fg:    #ffffff;
+      --mut:   #9a9a9a;
+      --faint: #6a6a6a;
+      --line:  #242424;
+      --line-strong: #ffffff;
+      --hover: #0d0d0d;
     }
   }
   :root[data-theme="light"] {
-    --paper:#FAF5EC; --paper-2:#F3EADA; --ink:#2A2320; --ink-soft:#6B6157;
-    --line:#E4D8C4; --green:#2F4A38; --green-lt:#4C7357; --ochre:#D69A32;
-    --cherry:#BE3A48; --plum:#7A4A63; --blue:#37627A; --shadow:rgba(42,35,32,.10);
+    --bg:#ffffff; --fg:#000000; --mut:#6f6f6f; --faint:#9b9b9b;
+    --line:#e4e4e4; --line-strong:#000000; --hover:#f6f6f6;
   }
   :root[data-theme="dark"] {
-    --paper:#1C1916; --paper-2:#262019; --ink:#F1E7D6; --ink-soft:#B0A492;
-    --line:#3A3128; --green:#8FBF9C; --green-lt:#7FB08D; --ochre:#E7B85A;
-    --cherry:#E77683; --plum:#C79BB4; --blue:#82B2C9; --shadow:rgba(0,0,0,.35);
+    --bg:#000000; --fg:#ffffff; --mut:#9a9a9a; --faint:#6a6a6a;
+    --line:#242424; --line-strong:#ffffff; --hover:#0d0d0d;
   }
 
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    line-height: 1.55;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "tnum" 1;
   }
   .wrap {
-    max-width: 1060px;
+    max-width: 940px;
     margin: 0 auto;
-    padding: clamp(28px, 6vw, 72px) clamp(18px, 5vw, 48px) 80px;
+    padding: clamp(30px, 7vw, 90px) clamp(20px, 6vw, 60px) 100px;
   }
 
-  /* ---------- Header ---------- */
-  header { position: relative; margin-bottom: clamp(28px, 5vw, 52px); }
+  /* ---------- Masthead ---------- */
   .eyebrow {
-    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
-    font-size: .72rem;
-    letter-spacing: .28em;
+    font-size: .68rem;
+    letter-spacing: .34em;
     text-transform: uppercase;
-    color: var(--green-lt);
-    margin: 0 0 14px;
+    color: var(--mut);
+    margin: 0 0 clamp(22px, 5vw, 40px);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
   h1 {
-    font-size: clamp(2.5rem, 8vw, 4.6rem);
-    line-height: .95;
+    font-size: clamp(3.2rem, 15vw, 9rem);
+    line-height: .84;
+    letter-spacing: -.045em;
+    font-weight: 700;
     margin: 0;
-    font-weight: 600;
-    letter-spacing: -.02em;
+    text-transform: uppercase;
     text-wrap: balance;
   }
-  h1 em { font-style: italic; color: var(--cherry); }
-  .sub {
-    margin: 18px 0 0;
-    max-width: 46ch;
-    color: var(--ink-soft);
-    font-size: 1.05rem;
+  .lede {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 14px;
+    margin-top: clamp(20px, 4vw, 34px);
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--line-strong);
   }
-  .rule {
-    height: 3px; width: 100%;
-    margin-top: 26px;
-    background: repeating-linear-gradient(90deg,
-      var(--ochre) 0 22px, transparent 22px 34px);
-    opacity: .8;
+  .lede p {
+    margin: 0; max-width: 42ch;
+    font-size: 1rem; color: var(--mut);
   }
-
-  /* ---------- Legend ---------- */
-  .legend {
-    display: flex; flex-wrap: wrap; gap: 8px 10px;
-    margin: 22px 0 6px;
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: .7rem;
-  }
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 3px 10px 3px 8px;
-    border-radius: 999px;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    font-weight: 600;
-    border: 1px solid transparent;
+  .count {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    font-weight: 700; letter-spacing: -.02em;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  .chip::before {
-    content: ""; width: 7px; height: 7px; border-radius: 50%;
-    background: currentColor;
-  }
-  .c-bistrot { color: var(--green);  background: color-mix(in srgb, var(--green) 12%, var(--paper)); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
-  .c-asie    { color: var(--cherry); background: color-mix(in srgb, var(--cherry) 12%, var(--paper)); border-color: color-mix(in srgb, var(--cherry) 30%, transparent); }
-  .c-pizza   { color: var(--ochre);  background: color-mix(in srgb, var(--ochre) 16%, var(--paper));  border-color: color-mix(in srgb, var(--ochre) 34%, transparent); }
-  .c-sucre   { color: var(--plum);   background: color-mix(in srgb, var(--plum) 14%, var(--paper));   border-color: color-mix(in srgb, var(--plum) 30%, transparent); }
-  .c-street  { color: var(--blue);   background: color-mix(in srgb, var(--blue) 12%, var(--paper));   border-color: color-mix(in srgb, var(--blue) 30%, transparent); }
 
   /* ---------- Table ---------- */
-  .scroller { overflow-x: auto; margin-top: 20px; border-radius: 14px; }
+  .scroller { overflow-x: auto; }
   table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    min-width: 720px;
-    background: var(--paper-2);
-    border-radius: 14px;
-    box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px var(--shadow);
-    overflow: hidden;
+    border-collapse: collapse;
+    min-width: 620px;
   }
   thead th {
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: .68rem;
-    letter-spacing: .16em;
+    font-size: .62rem;
+    letter-spacing: .22em;
     text-transform: uppercase;
     text-align: left;
-    color: var(--ink-soft);
-    padding: 16px 18px;
-    background: color-mix(in srgb, var(--green) 8%, var(--paper-2));
-    border-bottom: 2px solid color-mix(in srgb, var(--green) 22%, transparent);
+    font-weight: 500;
+    color: var(--faint);
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--line);
     white-space: nowrap;
   }
-  tbody td { padding: 15px 18px; vertical-align: top; border-bottom: 1px solid var(--line); }
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr { transition: background .15s ease; }
-  tbody tr:hover { background: color-mix(in srgb, var(--ochre) 9%, transparent); }
+  th.n, td.n { width: 46px; text-align: left; }
+  th.arr, td.arr { width: 78px; text-align: right; }
+  th.type { width: 150px; }
 
-  .name { font-size: 1.18rem; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 9px; }
-  .name .ico { font-size: 1.05rem; line-height: 1; }
-  .name .fav { color: var(--cherry); font-size: .9rem; }
+  tbody td {
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+  }
+  tbody tr { transition: background .12s linear; }
+  tbody tr:hover { background: var(--hover); }
 
-  td.type { white-space: nowrap; }
-  .type .chip { font-size: .64rem; }
-
-  .addr { color: var(--ink); font-size: .95rem; }
-  .addr .q { display: block; font-weight: 600; }
-  .addr .street { color: var(--ink-soft); font-size: .88rem; }
-  .tbd {
-    display: inline-block; margin-top: 4px;
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--ochre);
+  td.n {
+    font-size: .82rem;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+    padding-top: 22px;
+  }
+  .name {
+    font-size: 1.28rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .addr {
+    margin-top: 5px;
+    font-size: .9rem;
+    color: var(--mut);
+    letter-spacing: -.005em;
   }
   .note {
-    font-style: italic; color: var(--ink-soft);
-    font-size: .95rem; max-width: 30ch;
+    margin-top: 9px;
+    font-size: .84rem;
+    color: var(--fg);
+    padding-left: 12px;
+    border-left: 1px solid var(--line-strong);
+    max-width: 44ch;
   }
-  .note::before { content: "“"; color: var(--ochre); font-weight: 700; font-style: normal; margin-right: 1px; }
-  .note::after  { content: "”"; color: var(--ochre); font-weight: 700; font-style: normal; margin-left: 1px; }
-  .note.empty { font-style: normal; }
-  .note.empty::before, .note.empty::after { content: ""; }
+  td.type {
+    font-size: .64rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--fg);
+    padding-top: 22px;
+  }
+  td.arr {
+    font-size: .84rem;
+    color: var(--mut);
+    font-variant-numeric: tabular-nums;
+    padding-top: 22px;
+    white-space: nowrap;
+  }
 
   /* ---------- Footnote ---------- */
-  .postit {
-    margin-top: 34px;
-    display: flex; gap: 14px; align-items: flex-start;
-    background: color-mix(in srgb, var(--ochre) 14%, var(--paper-2));
-    border: 1px solid color-mix(in srgb, var(--ochre) 34%, transparent);
-    border-radius: 12px;
-    padding: 16px 20px;
-    font-size: .95rem;
-    color: var(--ink);
-  }
-  .postit b { color: var(--green); }
-  .postit .pin { font-size: 1.2rem; line-height: 1.2; }
   .foot {
-    margin-top: 40px;
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--ink-soft);
+    margin-top: 30px;
+    display: grid;
+    gap: 18px;
+  }
+  .foot .fn {
+    display: flex; gap: 14px;
+    font-size: .86rem; color: var(--mut);
+    max-width: 70ch;
+  }
+  .foot .fn .k {
+    font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--fg); font-weight: 600; white-space: nowrap; padding-top: 2px;
+    min-width: 88px;
+  }
+  .foot .fn b { color: var(--fg); font-weight: 600; }
+  .sign {
+    margin-top: 40px; padding-top: 16px;
+    border-top: 2px solid var(--line-strong);
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    border-top: 1px solid var(--line); padding-top: 16px;
+    font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--faint);
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 560px) {
+    .note { padding-left: 10px; }
+    tbody td { padding: 16px 12px; }
+  }
 </style>
 
 <div class="wrap">
   <header>
-    <p class="eyebrow">Carnet d'adresses · Paris</p>
-    <h1>Où <em>manger</em><br>dans Paris</h1>
-    <p class="sub">Les bonnes tables glanées entre amis — bistrots de l'Est parisien, ramen, pizza au levain et glaces maison. Avec le petit mot qui va bien.</p>
-    <div class="rule"></div>
-
-    <div class="legend" aria-label="Légende des catégories">
-      <span class="chip c-bistrot">Bistrot</span>
-      <span class="chip c-asie">Asiatique</span>
-      <span class="chip c-pizza">Pizza · Kebab</span>
-      <span class="chip c-sucre">Sucré · Jus</span>
-      <span class="chip c-street">Burger · Street</span>
+    <p class="eyebrow"><span>Carnet d'adresses</span><span>Paris — 2026</span></p>
+    <h1>Paris<br>à table</h1>
+    <div class="lede">
+      <p>Les bonnes tables glanées entre amis. Bistrots de l'Est parisien, ramen, pizza au levain, raviolis de Belleville et glaces maison.</p>
+      <span class="count">18 adresses</span>
     </div>
   </header>
 
@@ -215,132 +200,210 @@
     <table>
       <thead>
         <tr>
-          <th>Restaurant</th>
-          <th>Type</th>
-          <th>Quartier &amp; adresse</th>
-          <th>Le petit mot</th>
+          <th class="n">№</th>
+          <th>Restaurant &amp; adresse</th>
+          <th class="type">Type</th>
+          <th class="arr">Arr.</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="name"><span class="ico">🍦</span>Folderol</td>
-          <td class="type"><span class="chip c-sucre">Glace · Vin</span></td>
-          <td class="addr"><span class="q">10ᵉ</span><span class="street">20 rue des Vinaigriers</span></td>
-          <td class="note">Glaces maison &amp; bar à vin</td>
+          <td class="n">01</td>
+          <td>
+            <div class="name">Folderol</div>
+            <div class="addr">10 rue du Grand Prieuré</div>
+            <div class="note">Glaces maison &amp; vins nature — l'équipe du Rigmarole.</div>
+          </td>
+          <td class="type">Glace / Vin</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🥙</span>Impact Kebab</td>
-          <td class="type"><span class="chip c-pizza">Kebab végane</span></td>
-          <td class="addr"><span class="q">11ᵉ</span><span class="street">rue du Chemin Vert</span><span class="tbd">n° à confirmer</span></td>
-          <td class="note">Kebab 100&nbsp;% végane</td>
+          <td class="n">02</td>
+          <td>
+            <div class="name">Impact Berliner Kebap</div>
+            <div class="addr">119 rue du Chemin Vert</div>
+            <div class="note">Kebab végane au seitan, tout fait maison.</div>
+          </td>
+          <td class="type">Kebab végane</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍕</span>Salty</td>
-          <td class="type"><span class="chip c-pizza">Pizza</span></td>
-          <td class="addr"><span class="q">11ᵉ</span><span class="street">rue de la Folie-Méricourt</span><span class="tbd">n° à confirmer</span></td>
-          <td class="note">Demander « la Salty » — pâte à l'acide lactique</td>
+          <td class="n">03</td>
+          <td>
+            <div class="name">Acid Lactic</div>
+            <div class="addr">15 rue de la Folie-Méricourt</div>
+            <div class="note">Pizza au levain — demander « la Salty ».</div>
+          </td>
+          <td class="type">Pizza</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍛</span>Delhi Bazaar</td>
-          <td class="type"><span class="chip c-asie">Indien</span></td>
-          <td class="addr"><span class="q">11ᵉ</span><span class="street">rue Saint-Maur</span><span class="tbd">n° à confirmer</span></td>
-          <td class="note empty">—</td>
+          <td class="n">04</td>
+          <td>
+            <div class="name">Delhi Bazaar</div>
+            <div class="addr">71 rue Servan — angle av. de la République (M° Saint-Maur)</div>
+            <div class="note">Indien contemporain et créatif.</div>
+          </td>
+          <td class="type">Indien</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍽️</span>Le Servan <span class="fav">♥</span></td>
-          <td class="type"><span class="chip c-bistrot">Bistrot</span></td>
-          <td class="addr"><span class="q">11ᵉ</span><span class="street">32 rue Saint-Maur</span></td>
-          <td class="note">Grosse adresse, très bon. Moins cher le midi</td>
+          <td class="n">05</td>
+          <td>
+            <div class="name">Le Servan</div>
+            <div class="addr">32 rue Saint-Maur</div>
+            <div class="note">Grosse adresse, très bon — moins cher le midi.</div>
+          </td>
+          <td class="type">Bistrot</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍜</span>Double Dragon</td>
-          <td class="type"><span class="chip c-asie">Asiatique</span></td>
-          <td class="addr"><span class="q">11ᵉ</span><span class="street">52 rue Saint-Maur</span></td>
-          <td class="note">Très bon resto</td>
+          <td class="n">06</td>
+          <td>
+            <div class="name">Double Dragon</div>
+            <div class="addr">52 rue Saint-Maur</div>
+            <div class="note">Très bon — les sœurs Levha (Le Servan).</div>
+          </td>
+          <td class="type">Asiatique</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍥</span>Kodawari Ramen</td>
-          <td class="type"><span class="chip c-asie">Ramen</span></td>
-          <td class="addr"><span class="q">1ᵉʳ · près du Louvre</span><span class="street">12 rue de Richelieu (Tsukiji)</span></td>
-          <td class="note">Le ramen de poisson</td>
+          <td class="n">07</td>
+          <td>
+            <div class="name">Kodawari Ramen — Tsukiji</div>
+            <div class="addr">12 rue de Richelieu — près du Louvre</div>
+            <div class="note">Le ramen de poisson.</div>
+          </td>
+          <td class="type">Ramen</td>
+          <td class="arr">75001</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍷</span>Le Verre Volé <span class="fav">♥</span></td>
-          <td class="type"><span class="chip c-bistrot">Bistrot · Cave</span></td>
-          <td class="addr"><span class="q">10ᵉ · Canal St-Martin</span><span class="street">67 rue de Lancry</span></td>
-          <td class="note">Très bon</td>
+          <td class="n">08</td>
+          <td>
+            <div class="name">Le Verre Volé</div>
+            <div class="addr">67 rue de Lancry — Canal Saint-Martin</div>
+            <div class="note">Très bon — cave à manger.</div>
+          </td>
+          <td class="type">Bistrot / Cave</td>
+          <td class="arr">75010</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🌿</span>Early June</td>
-          <td class="type"><span class="chip c-bistrot">Restaurant</span></td>
-          <td class="addr"><span class="q">Paris</span><span class="tbd">quartier à confirmer</span></td>
-          <td class="note empty">—</td>
+          <td class="n">09</td>
+          <td>
+            <div class="name">Early June</div>
+            <div class="addr">19 rue Jean Poulmarch — Canal Saint-Martin</div>
+            <div class="note">Buvette, chefs invités en rotation. 24 couverts, arriver tôt.</div>
+          </td>
+          <td class="type">Bar à vin</td>
+          <td class="arr">75010</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍽️</span>Dalia</td>
-          <td class="type"><span class="chip c-bistrot">Restaurant</span></td>
-          <td class="addr"><span class="q">2ᵉ · près de la Bourse</span><span class="tbd">adresse à confirmer</span></td>
-          <td class="note empty">—</td>
+          <td class="n">10</td>
+          <td>
+            <div class="name">Dalia</div>
+            <div class="addr">93 rue Montmartre — près de la Bourse</div>
+            <div class="note">Méditerranéen à partager, saveurs de Tel-Aviv.</div>
+          </td>
+          <td class="type">Méditerranéen</td>
+          <td class="arr">75002</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍽️</span>Jolia</td>
-          <td class="type"><span class="chip c-bistrot">Restaurant</span></td>
-          <td class="addr"><span class="q">20ᵉ · vers le Père-Lachaise</span><span class="tbd">adresse à confirmer</span></td>
-          <td class="note empty">—</td>
+          <td class="n">11</td>
+          <td>
+            <div class="name">Jolia</div>
+            <div class="addr">123 rue du Chemin Vert — vers le Père-Lachaise</div>
+            <div class="note">Grillades au charbon, cuisine méditerranéenne.</div>
+          </td>
+          <td class="type">Méditerranéen</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🥟</span>Impérial</td>
-          <td class="type"><span class="chip c-asie">Raviolis</span></td>
-          <td class="addr"><span class="q">Belleville · 19ᵉ/20ᵉ</span><span class="tbd">adresse à confirmer</span></td>
-          <td class="note">Les raviolis, en plein Belleville</td>
+          <td class="n">12</td>
+          <td>
+            <div class="name">Impérial Raviolis</div>
+            <div class="addr">15 rue Louis Bonnet — en plein Belleville</div>
+            <div class="note">Raviolis chinois faits maison, formule à volonté.</div>
+          </td>
+          <td class="type">Raviolis</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🥤</span>Fauna</td>
-          <td class="type"><span class="chip c-sucre">Bar à jus</span></td>
-          <td class="addr"><span class="q">Paris</span><span class="tbd">quartier à confirmer</span></td>
-          <td class="note">Prendre le jus vert</td>
+          <td class="n">13</td>
+          <td>
+            <div class="name">Fauna</div>
+            <div class="addr">12 rue Oberkampf</div>
+            <div class="note">Coffee shop scandinave — prendre le jus vert.</div>
+          </td>
+          <td class="type">Café / Jus</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍽️</span>L'Orion</td>
-          <td class="type"><span class="chip c-bistrot">Restaurant</span></td>
-          <td class="addr"><span class="q">11ᵉ · Belleville</span><span class="street">rue de l'Orillon&nbsp;?</span><span class="tbd">adresse à confirmer</span></td>
-          <td class="note">Y aller le midi</td>
+          <td class="n">14</td>
+          <td>
+            <div class="name">L'Orillon</div>
+            <div class="addr">35 rue de l'Orillon — Belleville</div>
+            <div class="note">Bar à vin &amp; petites assiettes — y aller le midi.</div>
+          </td>
+          <td class="type">Bistrot</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍔</span>Dumbo</td>
-          <td class="type"><span class="chip c-street">Smash burger</span></td>
-          <td class="addr"><span class="q">Pigalle (9ᵉ/18ᵉ) &amp; rue Oberkampf (11ᵉ)</span><span class="street">2 adresses</span></td>
-          <td class="note">Le smash burger</td>
+          <td class="n">15</td>
+          <td>
+            <div class="name">Dumbo</div>
+            <div class="addr">64 rue Jean-Baptiste Pigalle (75009) · 121 rue Oberkampf (75011)</div>
+            <div class="note">Le smash burger — deux adresses.</div>
+          </td>
+          <td class="type">Burger</td>
+          <td class="arr">75009<br>75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍽️</span>Le Baratin <span class="fav">♥</span></td>
-          <td class="type"><span class="chip c-bistrot">Bistrot</span></td>
-          <td class="addr"><span class="q">20ᵉ · Belleville</span><span class="street">3 rue Jouye-Rouve</span></td>
-          <td class="note empty">—</td>
+          <td class="n">16</td>
+          <td>
+            <div class="name">Le Baratin</div>
+            <div class="addr">3 rue Jouye-Rouve — Belleville</div>
+            <div class="note">Bistrot mythique, cuisine de Raquel Carena.</div>
+          </td>
+          <td class="type">Bistrot</td>
+          <td class="arr">75020</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍽️</span>Funda</td>
-          <td class="type"><span class="chip c-bistrot">Restaurant</span></td>
-          <td class="addr"><span class="q">11ᵉ</span><span class="street">rue de la Roquette, angle place Voltaire (Léon-Blum)</span></td>
-          <td class="note empty">—</td>
+          <td class="n">17</td>
+          <td>
+            <div class="name">Chez Funda</div>
+            <div class="addr">127 rue de la Roquette — près de la place Léon-Blum / Voltaire</div>
+            <div class="note">Cuisine kurde, mezzés végétariens, très bon rapport qualité-prix.</div>
+          </td>
+          <td class="type">Kurde</td>
+          <td class="arr">75011</td>
         </tr>
         <tr>
-          <td class="name"><span class="ico">🍽️</span>Rori</td>
-          <td class="type"><span class="chip c-bistrot">Restaurant</span></td>
-          <td class="addr"><span class="q">Paris</span><span class="tbd">adresse à confirmer</span></td>
-          <td class="note">Cité deux fois — à tester&nbsp;!</td>
+          <td class="n">18</td>
+          <td>
+            <div class="name">Rori</div>
+            <div class="addr">96 rue Jean-Pierre Timbaud</div>
+            <div class="note">Pizza al taglio à la new-yorkaise. Cité deux fois — à tester !</div>
+          </td>
+          <td class="type">Pizza</td>
+          <td class="arr">75011</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="postit">
-    <span class="pin">📌</span>
-    <span><b>François Simon</b> — noté dans la liste, mais c'est un <b>critique gastronomique</b> (pas un resto). À suivre pour ses recommandations plutôt qu'à réserver&nbsp;! Les mentions « à confirmer » sont là où il manquait le numéro ou le quartier exact dans les notes d'origine.</span>
+  <div class="foot">
+    <div class="fn">
+      <span class="k">À noter</span>
+      <span><b>François Simon</b>, figurant dans la liste, est un <b>critique gastronomique</b> — pas un restaurant. À suivre pour ses recommandations.</span>
+    </div>
+    <div class="fn">
+      <span class="k">Adresses</span>
+      <span>Toutes vérifiées en ligne (juillet 2026). Les horaires évoluent — un coup de fil avant de vous déplacer ne coûte rien.</span>
+    </div>
   </div>
 
-  <div class="foot">
-    <span>18 adresses · Paris</span>
-    <span>♥ = coup de cœur cité</span>
+  <div class="sign">
+    <span>Carnet d'adresses</span>
+    <span>18 tables · Paris</span>
   </div>
 </div>
